@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronomatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="start-screen">
+        <div id="start-box">
+            <h1>Chronomatch</h1>
+            <p>Match the cosmic tiles to meet the level goal before you run out of energy!</p>
+            <button id="start-button">Start Game</button>
+        </div>
+    </div>
+
+    <div id="game-container" class="hidden">
+        <h1>Chronomatch</h1>
+        <div id="ui-panel">
+            <div class="ui-element">
+                <h2>Level</h2>
+                <p id="level">1</p>
+            </div>
+            <div class="ui-element">
+                <h2>Score</h2>
+                <p id="score">0</p>
+            </div>
+            <div class="ui-element">
+                <h2>Temporal Energy</h2>
+                <p id="energy">100</p>
+            </div>
+            <div class="ui-element">
+                <h2>Goal</h2>
+                <p id="goal">Score 1000</p>
+            </div>
+            <button id="retry-button" class="ui-button">Retry</button>
+            <!-- NEW: Monetization Button -->
+            <button id="energy-button" class="ui-button energy">Get Energy ⚡</button>
+        </div>
+        <div id="game-board"></div>
+    </div>
+
+    <audio id="sound-click" src="sounds/click.wav" preload="auto"></audio>
+    <audio id="sound-match" src="sounds/match.wav" preload="auto"></audio>
+
+    <script src="game.js"></script>
+</body>
+</html>

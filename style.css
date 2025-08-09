@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    height: 100vh;
+}
+
+#start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(26, 26, 46, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#start-box {
+    background-color: #141424;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #9a8c98;
+}
+
+#start-box h1 {
+    margin-top: 0;
+}
+
+#start-box p {
+    max-width: 400px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+#start-button {
+    background-color: #89d2dc;
+    color: #141424;
+    border: none;
+    padding: 15px 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#start-button:hover {
+    background-color: #c9a7e6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#ui-panel {
+    display: flex;
+    gap: 20px; /* Further reduced gap */
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.ui-element {
+    text-align: center;
+}
+
+.ui-button {
+    background-color: #9a8c98;
+    color: #141424;
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+.ui-button:hover {
+    background-color: #f2e9e4;
+}
+
+/* NEW: Style for the special energy button */
+.ui-button.energy {
+    background-color: #ffc94b;
+}
+.ui-button.energy:hover {
+    background-color: #fff7b2;
+}
+
+
+#game-board {
+    width: 480px;
+    height: 480px;
+    border: 3px solid #9a8c98;
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: #141424;
+    background-image:
+        linear-gradient(rgba(154, 140, 152, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(154, 140, 152, 0.15) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.tile {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    box-sizing: border-box;
+    border: 1px solid rgba(74, 78, 105, 0.5);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: top 0.4s ease-in-out, transform 0.2s, opacity 0.3s;
+}
+
+.tile:hover {
+    transform: scale(1.1);
+    border-color: #f2e9e4;
+}
+
+.tile.cleared {
+    transform: scale(0);
+    opacity: 0;
+}
+
+.tile::after {
+    font-size: 28px;
+    color: rgba(0, 0, 0, 0.7);
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.nebula::after { content: '☁'; }
+.youngstar::after { content: '✦'; }
+.redgiant::after { content: '●'; }
+.supernova::after { content: '※'; }
+
+.nebula {
+    background: radial-gradient(circle, #d9a7c7, #a37b9e);
+}
+
+.youngstar {
+    background: radial-gradient(circle, #ffffff, #e0f7fa);
+}
+.redgiant {
+    background: radial-gradient(circle, #ff8a80, #d32f2f);
+}
+
+.supernova {
+    background: radial-gradient(circle, #fff7b2, #ffc94b);
+}
